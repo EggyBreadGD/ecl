@@ -78,6 +78,7 @@ function render(){
 function show(id){$(id).showModal()}
 
 function setAuthMode(mode){
+ $('authUsername').disabled=mode!=='signup';
   authMode=mode;
   $('authTitle').textContent=mode==='signup'?'Create your ECL account':'Log in to ECL';
   $('authSubmit').textContent=mode==='signup'?'Create account':'Log in';
@@ -108,7 +109,7 @@ $('accountTop').onclick=async()=>{
 };
 $('authSwitch').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
 $('authForm').onsubmit=async e=>{
-  e.preventDefault();
+ e.preventDefault();
   if(!supabaseClient){$('authError').textContent='Supabase is not configured.';return;}
   const email=$('authEmail').value.trim(),password=$('authPassword').value;
   const btn=$('authSubmit');btn.disabled=true;
